@@ -102,18 +102,9 @@ function isCustomEngine(engine: CharacterEngine): engine is CustomEngine;
 function isDemiplaneEngine(engine: CharacterEngine): engine is DemiplaneEngine;
 
 // Querying
-function findCustomEngineByName(
-  engines: CharacterEngine[],
-  storeName: string
-): CustomEngine | undefined;
-function findEnginesBySlug(
-  engines: CharacterEngine[],
-  slug: string
-): DemiplaneEngine[];
-function findEnginesByNamePattern(
-  engines: CharacterEngine[],
-  pattern: RegExp
-): CharacterEngine[];
+function findCustomEngineByName(engines: CharacterEngine[], storeName: string): CustomEngine | undefined;
+function findEnginesBySlug(engines: CharacterEngine[], slug: string): DemiplaneEngine[];
+function findEnginesByNamePattern(engines: CharacterEngine[], pattern: RegExp): CharacterEngine[];
 
 // Immutable updates
 function updateCustomEngineValue(
@@ -173,11 +164,7 @@ interface ImportOptions {
 
 class ImportOrchestrator {
   constructor(client: DemiplaneClient, slugMapper: SlugMapper);
-  importCharacter(
-    actor: Actor,
-    characterId: string,
-    options?: ImportOptions
-  ): Promise<ImportSummary>;
+  importCharacter(actor: Actor, characterId: string, options?: ImportOptions): Promise<ImportSummary>;
 }
 
 interface ImportSummary {
@@ -245,15 +232,10 @@ Detects version conflicts and presents resolution options to the user.
 class ConflictResolver {
   constructor(client: DemiplaneClient);
   checkForConflict(actor: Actor): Promise<ConflictStatus>;
-  resolveConflict(
-    actor: Actor,
-    resolution: "reimport" | "force-push" | "cancel"
-  ): Promise<void>;
+  resolveConflict(actor: Actor, resolution: "reimport" | "force-push" | "cancel"): Promise<void>;
 }
 
-type ConflictStatus =
-  | { conflicted: false }
-  | { conflicted: true; localVersion: number; remoteVersion: number };
+type ConflictStatus = { conflicted: false } | { conflicted: true; localVersion: number; remoteVersion: number };
 ```
 
 #### SyncTabRenderer (class)
